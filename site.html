@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEUS (Zbot) - Apresentação</title>
+    <style>
+        /* Reset e estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c14 0%, #1a1a2e 100%);
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* Container principal */
+        .slides-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Slides */
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.8s ease-in-out;
+            text-align: center;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 10;
+        }
+        
+        .slide.previous {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+        
+        /* Títulos e conteúdo */
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.7);
+            color: #00ffff;
+            animation: glow 2s infinite alternate;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #ff6b6b;
+        }
+        
+        h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #4ecdc4;
+        }
+        
+        p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        ul {
+            text-align: left;
+            max-width: 800px;
+            margin: 1rem 0;
+            font-size: 1.4rem;
+            line-height: 1.6;
+        }
+        
+        li {
+            margin-bottom: 0.8rem;
+        }
+        
+        /* Elementos temáticos */
+        .lightning {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100' height='100'%3E%3Cpath d='M40 0 L60 0 L40 100 L60 100 Z' fill='rgba(0,255,255,0.03)' /%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .binary-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .binary-digit {
+            position: absolute;
+            color: #00ff00;
+            font-family: monospace;
+            animation: fall linear infinite;
+        }
+        
+        /* Animações */
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(0, 255, 255, 1), 0 0 30px rgba(0, 255, 255, 0.5);
+            }
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+        
+        /* Botões de navegação */
+        .nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            padding: 1rem;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(0, 255, 255, 0.3);
+        }
+        
+        .prev-btn {
+            left: 20px;
+        }
+        
+        .next-btn {
+            right: 20px;
+        }
+        
+        /* Indicadores de slide */
+        .slide-indicators {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .indicator.active {
+            background: #00ffff;
+            box-shadow: 0 0 10px #00ffff;
+        }
+        
+        /* Nome do grupo */
+        .group-name {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 1rem;
+            opacity: 0.7;
+            z-index: 100;
+        }
+        
+        /* Slide específico - lista de prevenção */
+        .prevention-list li {
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .prevention-list li:before {
+            content: "⚡";
+            position: absolute;
+            left: 0;
+            color: #00ffff;
+        }
+        
+        /* Efeito de digitação */
+        .typewriter {
+            overflow: hidden;
+            border-right: 0.15em solid #00ffff;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: 0.15em;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #00ffff }
+        }
+    </style>
+</head>
+<body>
+    <div class="slides-container">
+        <div class="lightning"></div>
+        <div class="binary-rain" id="binaryRain"></div>
+        
+        <!-- Slide 1 - Título -->
+        <div class="slide active">
+            <h1 class="typewriter">ZEUS (Zbot)</h1>
+            <p>Malware bancário / botnet que roubava credenciais e dinheiro.</p>
+        </div>
+        
+        <!-- Slide 2 - Categoria -->
+        <div class="slide">
+            <h2>Categoria</h2>
+            <p>Trojan bancário / info-stealer e componente de botnet<br>(variações com P2P e comandos remotos).</p>
+        </div>
+        
+        <!-- Slide 3 - Método de Ataque -->
+        <div class="slide">
+            <h2>Método de Ataque</h2>
+            <p>Distribuição por phishing, anexos maliciosos e drive-by downloads;</p>
+            <p>Técnica de web-injection (man-in-the-browser) para interceptar e modificar sessões bancárias;</p>
+            <p>Atualizável via servidor de comando (C2).</p>
+        </div>
+        
+        <!-- Slide 4 - Alvo Principal -->
+        <div class="slide">
+            <h2>Alvo Principal</h2>
+            <p>Usuários de internet banking, empresas com contas online e credenciais de pagamento</p>
+            <p>Foco em roubo de credenciais, dados de cartão e redirecionamento de transferências.</p>
+        </div>
+        
+        <!-- Slide 5 - Fato Curioso -->
+        <div class="slide">
+            <h2>Um Fato Curioso / Impacto</h2>
+            <p>Surge em meados de 2007; o código-fonte foi vazado em 2011, gerando muitas variantes (ex.: Gameover Zeus).</p>
+            <p>Estima-se que causou perdas de milhões de dólares e alimentou um mercado de "botnets como serviço".</p>
+        </div>
+        
+        <!-- Slide 6 - Prevenção -->
+        <div class="slide">
+            <h2>Como se Prevenir</h2>
+            <ul class="prevention-list">
+                <li>Evitar clicar em links/anexos suspeitos (phishing).</li>
+                <li>Atualizar OS, navegador e plugins.</li>
+                <li>Usar antivírus/EDR e verificação de comportamento.</li>
+                <li>Autenticação multifator (MFA) em contas bancárias.</li>
+                <li>Desabilitar macros em documentos e restringir downloads.</li>
+                <li>Monitoramento de transações e limites de conta.</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 7 - Conclusão -->
+        <div class="slide">
+            <h2>Conclusão</h2>
+            <p>ZEUS mostrou como um trojan modular pode se transformar em infraestrutura criminosa global.</p>
+            <p>Defesa = prevenção + camadas (usuário, endpoint, rede e autenticação).</p>
+        </div>
+        
+        <!-- Botões de navegação -->
+        <button class="nav-btn prev-btn" onclick="prevSlide()">❮</button>
+        <button class="nav-btn next-btn" onclick="nextSlide()">❯</button>
+        
+        <!-- Indicadores de slide -->
+        <div class="slide-indicators">
+            <div class="indicator active" onclick="goToSlide(0)"></div>
+            <div class="indicator" onclick="goToSlide(1)"></div>
+            <div class="indicator" onclick="goToSlide(2)"></div>
+            <div class="indicator" onclick="goToSlide(3)"></div>
+            <div class="indicator" onclick="goToSlide(4)"></div>
+            <div class="indicator" onclick="goToSlide(5)"></div>
+            <div class="indicator" onclick="goToSlide(6)"></div>
+        </div>
+        
+        <!-- Nome do grupo -->
+        <div class="group-name">
+            Ana Alice Avelãs, André Luis de Oliveira, Fellipe da Silva Castro
+        </div>
+    </div>
+
+    <script>
+        // Controle de slides
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator');
+        
+        function showSlide(index) {
+            // Remove a classe ativa de todos os slides
+            slides.forEach(slide => {
+                slide.classList.remove('active', 'previous');
+            });
+            
+            indicators.forEach(indicator => {
+                indicator.classList.remove('active');
+            });
+            
+            // Atualiza o slide atual
+            if (index >= slides.length) index = 0;
+            if (index < 0) index = slides.length - 1;
+            
+            currentSlide = index;
+            
+            // Adiciona a classe ativa ao slide atual
+            slides[currentSlide].classList.add('active');
+            indicators[currentSlide].classList.add('active');
+        }
+        
+        function nextSlide() {
+            slides[currentSlide].classList.add('previous');
+            showSlide(currentSlide + 1);
+        }
+        
+        function prevSlide() {
+            slides[currentSlide].classList.add('previous');
+            showSlide(currentSlide - 1);
+        }
+        
+        function goToSlide(index) {
+            slides[currentSlide].classList.add('previous');
+            showSlide(index);
+        }
+        
+        // Navegação por teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+        
+        // Efeito de chuva binária
+        function createBinaryRain() {
+            const binaryRain = document.getElementById('binaryRain');
+            const digits = '01';
+            
+            for (let i = 0; i < 50; i++) {
+                const digit = document.createElement('div');
+                digit.classList.add('binary-digit');
+                digit.textContent = digits.charAt(Math.floor(Math.random() * digits.length));
+                digit.style.left = `${Math.random() * 100}%`;
+                digit.style.animationDuration = `${Math.random() * 5 + 5}s`;
+                digit.style.animationDelay = `${Math.random() * 5}s`;
+                digit.style.fontSize = `${Math.random() * 10 + 10}px`;
+                binaryRain.appendChild(digit);
+            }
+        }
+        
+        // Inicialização
+        window.onload = function() {
+            createBinaryRain();
+            
+            // Reinicia a animação de digitação ao voltar para o primeiro slide
+            setInterval(() => {
+                if (currentSlide === 0) {
+                    document.querySelector('h1').classList.remove('typewriter');
+                    setTimeout(() => {
+                        document.querySelector('h1').classList.add('typewriter');
+                    }, 50);
+                }
+            }, 4000);
+        };
+    </script>
+</body>
+</html>
