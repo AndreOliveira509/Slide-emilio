@@ -79,8 +79,9 @@
         p {
             font-size: 1.5rem;
             max-width: 800px;
-            line-height: 1.6;
+            line-height: 1;
             margin-bottom: 1rem;
+            text-align: justify
         }
         
         ul {
@@ -250,55 +251,106 @@
         <!-- Slide 1 - Título -->
         <div class="slide active">
             <h1 class="typewriter">ZEUS (Zbot)</h1>
-            <p>Malware bancário / botnet que roubava credenciais e dinheiro.</p>
+            <h3>Trojan bancário mais famoso da história da cibersegurança.</h3>
+            <ul>
+                <li>Criado em meados de 2007, atingiu pico de atividade entre 2009 e 2013.</li>
+                <li>Roubava credenciais financeiras (logins e senhas de internet banking).</li>
+                <li>Usado para criar botnets internacionais com milhares de computadores zumbis.</li>
+                <li>Estima-se que tenha infectado mais de 3,6 milhões de PCs só nos EUA.</li>
+                <li>Considerado um dos primeiros grandes exemplos de cibercrime organizado em escala global.</li>
+            </ul>
         </div>
         
         <!-- Slide 2 - Categoria -->
         <div class="slide">
             <h2>Categoria</h2>
-            <p>Trojan bancário / info-stealer e componente de botnet<br>(variações com P2P e comandos remotos).</p>
+            <ul>
+            <li>Trojan bancário / info-stealer → disfarçado em arquivos e links aparentemente legítimos.</li>
+            <li>Evoluiu para ser componente de botnet: máquinas infectadas obedeciam a comandos remotos.</li>
+            <li>Variações com peer-to-peer (P2P) permitiam comunicação descentralizada, dificultando o rastreio.</li>
+            <li>Código-fonte vazado em 2011 → originou dezenas de variantes (Gameover Zeus, Citadel, Ice IX).</li>
+            <li>Tornou-se base para o modelo de negócios de “malware como serviço”, alugado em fóruns clandestinos.</li>
+            <li>Foi usado não só por hackers independentes, mas também por grupos criminosos organizados do Leste Europeu e da Rússia.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3 — Impacto Global e Geopolítico (Novo) -->
+        <div class="slide">
+            <h2>Impacto Global e Geopolítico</h2>
+            <ul>
+            <li><strong>América do Norte:</strong> bancos e até prefeituras dos EUA tiveram contas drenadas por Zeus.</li>
+            <li><strong>Europa:</strong> Reino Unido, Alemanha e Holanda reportaram milhões em perdas financeiras.</li>
+            <li><strong>América Latina:</strong> Brasil foi alvo, especialmente por conta da popularização do internet banking.</li>
+            <li><strong>Ásia:</strong> Japão e Índia registraram campanhas de phishing ligadas ao trojan.</li>
+            </ul>
+            <p>Zeus virou peça central no mercado negro digital, alimentando fóruns que vendiam:</p>
+            <ul>
+            <li>credenciais roubadas,</li>
+            <li>kits de infecção,</li>
+            <li>aluguel de botnets para ataques DDoS.</li>
+            </ul>
+            <p>Em 2014, a operação internacional Tovar (FBI, Europol, Ucrânia, Reino Unido e Alemanha) derrubou a variante Gameover Zeus.</p>
+            <p>Essa ação mostrou a necessidade de cooperação internacional em cibersegurança, já que nenhum país conseguiria combatê-lo sozinho.</p>
+            <p>Foi considerado um marco geopolítico na guerra cibernética, comparável a ataques estatais pela sua escala de impacto.</p>
         </div>
         
-        <!-- Slide 3 - Método de Ataque -->
+        <!-- Slide 4 - Método de Ataque (O diferencial) -->
         <div class="slide">
             <h2>Método de Ataque</h2>
-            <p>Distribuição por phishing, anexos maliciosos e drive-by downloads;</p>
-            <p>Técnica de web-injection (man-in-the-browser) para interceptar e modificar sessões bancárias;</p>
-            <p>Atualizável via servidor de comando (C2).</p>
-        </div>
-        
-        <!-- Slide 4 - Alvo Principal -->
-        <div class="slide">
-            <h2>Alvo Principal</h2>
-            <p>Usuários de internet banking, empresas com contas online e credenciais de pagamento</p>
-            <p>Foco em roubo de credenciais, dados de cartão e redirecionamento de transferências.</p>
-        </div>
-        
-        <!-- Slide 5 - Fato Curioso -->
-        <div class="slide">
-            <h2>Um Fato Curioso / Impacto</h2>
-            <p>Surge em meados de 2007; o código-fonte foi vazado em 2011, gerando muitas variantes (ex.: Gameover Zeus).</p>
-            <p>Estima-se que causou perdas de milhões de dólares e alimentou um mercado de "botnets como serviço".</p>
-        </div>
-        
-        <!-- Slide 6 - Prevenção -->
-        <div class="slide">
-            <h2>Como se Prevenir</h2>
-            <ul class="prevention-list">
-                <li>Evitar clicar em links/anexos suspeitos (phishing).</li>
-                <li>Atualizar OS, navegador e plugins.</li>
-                <li>Usar antivírus/EDR e verificação de comportamento.</li>
-                <li>Autenticação multifator (MFA) em contas bancárias.</li>
-                <li>Desabilitar macros em documentos e restringir downloads.</li>
-                <li>Monitoramento de transações e limites de conta.</li>
+            <ul>
+            <li><strong>Distribuição:</strong> phishing, anexos maliciosos, drive-by downloads.</li>
+            <li><strong>Web-injection (man-in-the-browser):</strong> código malicioso inserido em páginas bancárias.</li>
+            <li>Capturava credenciais e modificava formulários em tempo real.</li>
+            <li><strong>Modular:</strong> recebia atualizações e instruções do servidor (C2).</li>
+            <li>Adaptável &rarr; difícil de detectar e bloquear.</li>
             </ul>
         </div>
         
-        <!-- Slide 7 - Conclusão -->
+        <!-- Slide 5 - Alvo Principal -->
+        <div class="slide">
+            <h2>Alvos do ZEUS</h2>
+            <ul>
+            <li>Usuários de internet banking.</li>
+            <li>Empresas com credenciais de pagamento.</li>
+            <li>Governos locais e órgãos públicos (ex.: prefeituras dos EUA).</li>
+            <li>Dados de cartões de crédito e transferências bancárias.</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 6 - Um Fato Curioso ou Impacto -->
+        <div class="slide">
+            <h2>Fatos Relevantes</h2>
+            <ul>
+            <li>Surgiu em 2007.</li>
+            <li>Código-fonte vazado em 2011 &rarr; muitas variantes (ex.: Gameover Zeus).</li>
+            <li>Estimativas de prejuízo: mais de 100 milhões de dólares.</li>
+            <li>Transformou o crime cibernético em infraestrutura global organizada.</li>
+            <li>Caso emblemático de como um malware pode virar crise internacional.</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 7 - Como se Prevenir -->
+        <div class="slide">
+            <h2>Prevenção contra Zeus e similares</h2>
+            <ul class="prevention-list">
+            <li>Evitar phishing: não clicar em links/anexos suspeitos.</li>
+            <li>Manter sistema, navegador e plugins atualizados.</li>
+            <li>Antivírus/EDR com monitoramento comportamental.</li>
+            <li>Autenticação multifator (MFA).</li>
+            <li>Desativar macros e limitar downloads.</li>
+            <li>Monitorar transações e definir limites em contas bancárias.</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 8 - Conclusão -->
         <div class="slide">
             <h2>Conclusão</h2>
-            <p>ZEUS mostrou como um trojan modular pode se transformar em infraestrutura criminosa global.</p>
-            <p>Defesa = prevenção + camadas (usuário, endpoint, rede e autenticação).</p>
+            <ul>
+            <li>ZEUS foi além de um simples trojan &rarr; se tornou infraestrutura criminosa global.</li>
+            <li>Impactou bancos, empresas, governos e usuários comuns.</li>
+            <li>Forçou avanços em segurança (MFA, monitoramento de fraudes, cooperação policial internacional).</li>
+            <li>Mostra que o cibercrime evolui em escala global, exigindo defesa em camadas + conscientização.</li>
+            </ul>
         </div>
         
         <!-- Botões de navegação -->
@@ -314,11 +366,12 @@
             <div class="indicator" onclick="goToSlide(4)"></div>
             <div class="indicator" onclick="goToSlide(5)"></div>
             <div class="indicator" onclick="goToSlide(6)"></div>
+            <div class="indicator" onclick="goToSlide(7)"></div>
         </div>
         
         <!-- Nome do grupo -->
         <div class="group-name">
-            Ana Alice Avelãs, André Luis de Oliveira, Fellipe da Silva Castro
+            Ana Alice Avelãs, André Luis de Oliveira, Fellipe da Silva Castro, Isaac de Castro Amorim.
         </div>
     </div>
 
